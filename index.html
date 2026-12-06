@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Youssef El Azouzi</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Reem+Kufi:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4F6;--surface:#fff;--ink:#0F2A43;--muted:#4D6379;--line:#CBD8E2;--teal:#17776F;--gold:#C98A0A;--hero:#0F2A43;--hero-ink:#F1F4F6;--hero-gold:#F0B93A;--quote:#17776F;--quote-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1824;--surface:#132536;--ink:#E8F0F6;--muted:#9DB3C6;--line:#2A4259;--teal:#4DC2B8;--gold:#F0B93A;--hero:#07111B;--quote:#4DC2B8;--quote-ink:#06201D}}
+:root[data-theme="dark"]{--bg:#0C1824;--surface:#132536;--ink:#E8F0F6;--muted:#9DB3C6;--line:#2A4259;--teal:#4DC2B8;--gold:#F0B93A;--hero:#07111B;--quote:#4DC2B8;--quote-ink:#06201D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;line-height:1.85;font-size:17px}
+h1,h2,h3{font-family:'Fraunces','Reem Kufi',serif;line-height:1.25;margin:0}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+#bar{position:fixed;inset-block-start:0;inset-inline:0;height:4px;z-index:20;background:var(--gold);transform-origin:right;transform:scaleX(0)}
+[dir=ltr] #bar{transform-origin:left}
+.hero{background:var(--hero);color:var(--hero-ink);padding:22px 0 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-block:0;inset-inline-end:-80px;width:320px;opacity:.13;
+background:conic-gradient(from 22.5deg,var(--hero-gold) 0 12.5%,transparent 0 25%,var(--hero-gold) 0 37.5%,transparent 0 50%,var(--hero-gold) 0 62.5%,transparent 0 75%,var(--hero-gold) 0 87.5%,transparent 0);
+background-size:64px 64px;transform:rotate(8deg)}
+.hero .wrap{position:relative;z-index:1}
+.langs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:46px}
+.langs button{font:inherit;font-size:14px;padding:3px 13px;border:1px solid rgba(241,244,246,.4);background:none;color:var(--hero-ink);border-radius:20px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--hero-gold);color:#0F2A43;border-color:var(--hero-gold);font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero h1{font-size:clamp(38px,9vw,70px);color:var(--hero-gold);font-weight:800}
+.hero svg{display:block;width:min(260px,60%);height:14px;margin-top:2px}
+.hero p{font-size:19px;max-width:30em;margin:16px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid rgba(241,244,246,.35);border-radius:20px;padding:1px 14px;font-size:14px}
+section{padding:38px 0}
+h2{font-size:28px;margin-bottom:18px}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--line)}
+.tl li{position:relative;padding-inline-start:24px;padding-block-end:10px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-10px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.tl button{all:unset;display:block;width:100%;cursor:pointer;padding:6px 0}
+.tl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tl .y{font-size:14px;color:var(--muted)}
+.tl .t{display:block;font-family:'Fraunces','Reem Kufi',serif;font-size:21px;font-weight:600;color:var(--teal)}
+.tl .t::after{content:" +";color:var(--gold);font-family:sans-serif}
+.tl li.open .t::after{content:" −"}
+.tl .d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.tl li.open .d{grid-template-rows:1fr}
+.tl .d p{overflow:hidden;margin:0}
+.tabs{display:flex;gap:4px;margin-bottom:-1px}
+.tabs button{font:inherit;font-weight:700;padding:10px 20px;border:1px solid var(--line);border-bottom:0;background:var(--bg);color:var(--muted);border-radius:10px 10px 0 0;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:22px 24px;min-height:110px}
+[dir=rtl] .panel{border-radius:12px 0 12px 12px}
+.quote{background:var(--quote);color:var(--quote-ink);border-radius:6px;padding:28px 26px;font-family:'Fraunces','Reem Kufi',serif;font-size:28px;text-align:center;transform:rotate(-1deg)}
+.quote small{display:block;font-family:'Tajawal',sans-serif;font-size:13px;opacity:.85;margin-top:8px}
+.lesson{border-inline-start:6px solid var(--gold);background:var(--surface);padding:16px 20px;border-radius:8px;font-weight:700}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.src{font-size:15px;padding-inline-start:20px}
+.src a{color:var(--teal)}
+footer{padding:10px 0 40px;font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tl .d{transition:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="hero"><div class="wrap">
+<div class="langs" role="group" aria-label="Language"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div>
+<h1 data-t="name"></h1>
+<svg viewBox="0 0 260 14" aria-hidden="true"><path d="M3 9 C40 2,70 12,110 6 S190 3,257 8" fill="none" stroke="#F0B93A" stroke-width="4" stroke-linecap="round"/></svg>
+<p data-t="intro"></p>
+<div class="chips"><span data-t="c1"></span><span data-t="c2"></span><span data-t="c3"></span></div>
+</div></div>
+<main class="wrap">
+<section><h2 data-t="tlH"></h2><ul class="tl" id="tl"></ul><p class="note" data-t="tlNote"></p></section>
+<section><h2 data-t="stH"></h2>
+<div class="tabs" role="tablist"><button role="tab" data-p="1"></button><button role="tab" data-p="2"></button><button role="tab" data-p="3"></button></div>
+<div class="panel" role="tabpanel" id="panel"></div></section>
+<section><div class="quote"><span data-t="quote"></span><small data-t="quoteSrc"></small></div></section>
+<section><div class="lesson" data-t="lesson"></div></section>
+<section><h2 data-t="srcH"></h2>
+<ul class="src">
+<li><a href="https://starsofscience.com/alumni/youssef-el-azouzi" rel="noopener">Stars of Science</a></li>
+<li><a href="https://www.prnewswire.com/ae/news-releases/youssef-el-azouzi-emerges-victorious-in-stars-of-science-season-11-grand-final-854578354.html" rel="noopener">PR Newswire, 9/11/2019</a></li>
+<li><a href="https://lematin.ma/societe/youssef-el-azouzi-medecin-marocain-createur-dun-implant-anti-rejet/298397" rel="noopener">Le Matin</a></li>
+<li><a href="https://en.7news.ma/?p=18438" rel="noopener">7news.ma</a></li>
+<li><a href="https://www.moroccoworldnews.com/2025/08/255655/moroccan-doctor-invents-first-device-to-filter-blood-inside-vessels/" rel="noopener">Morocco World News</a></li>
+</ul></section>
+</main>
+<div class="wrap"><footer data-t="foot"></footer></div>
+<script>
+var T={
+ar:{name:"يوسف العزوزي",intro:"طبيب مغربي لم يجد مستثمرًا في أمريكا، ثم فاز بلقب أفضل مبتكر عربي، وأسس شركة للتقنيات القلبية الوعائية في طنجة.",c1:"وُلد بالرباط سنة 1991",c2:"طبيب ومخترع",c3:"مؤسس Aorto Medical",
+tlH:"رحلته",tlNote:"اضغط على أي محطة لتقرأ تفاصيلها. تذكر «نجوم العلوم» أنه جمع أكثر من 1.1 مليون دولار، وتذكر الصحافة قبول براءة اختراعه في اليابان وإعلانه عن جهاز لتصفية الدم. لم أجد تأكيدًا رسميًا لهذه النقاط الأخيرة.",
+tl:[["1991","ولادة في الرباط","درس في المدرسة الأمريكية بالرباط، ثم في بريطانيا والولايات المتحدة."],
+["2017","تخرج وفكرة","تخرج في الطب بتركيا، وقرب التخرج خطرت له فكرة جهاز لعلاج قصور القلب."],
+["بعد التخرج","الرفض","توقف عن العمل الطبي نحو 18 شهرًا ليطوّر الفكرة، وسافر إلى الولايات المتحدة يبحث عن مستثمر ولم يجد من يتبناها. أخبره صديق ببرنامج «نجوم العلوم» في قطر."],
+["نوفمبر 2019","المركز الأول","فاز في الموسم 11 من «نجوم العلوم» بالدوحة عن «دعامة تعديل تدفق الدم»، وهو أول مغربي ينال اللقب. الجائزة حوالي 300 ألف دولار."],
+["2019 أو 2020","شركة في طنجة","أسس Aorto Medical بجائزته. المصادر تختلف في السنة: بعضها 2019 وصفحة «نجوم العلوم» تقول يناير 2020."],
+["2024","شراكة مع UM6P","وقعت الشركة مذكرة تفاهم مع جامعة محمد السادس البوليتقنية وUM6P Ventures."]],
+stH:"الحكاية في ثلاث خطوات",s:[["البداية","فكرة طبية وُلدت قرب التخرج، وقناعة بأن الطبيب يمكنه أن يصبح مخترعًا."],["التحول","رفض المستثمرين في أمريكا لم يوقفه، بل قاده إلى برنامج عربي يدعم المبتكرين."],["الأثر","شركة مغربية في طنجة تطور تقنيات قلبية وعائية قليلة التدخل."]],
+quote:"هذه مجرد البداية.",quoteSrc:"من تصريحه بعد الفوز، نوفمبر 2019 (ترجمة)",lesson:"الدرس: الرفض ليس فشلًا، والبداية الصغيرة قد تصبح شيئًا كبيرًا.",srcH:"المصادر",foot:"معلومات هذه الصفحة مأخوذة من المصادر أعلاه، وقد تتغير مع الوقت."},
+fr:{name:"Youssef El Azouzi",intro:"Un médecin marocain sans investisseur aux États-Unis, devenu meilleur innovateur arabe, puis fondateur à Tanger d’une entreprise de technologies cardiovasculaires.",c1:"Né à Rabat en 1991",c2:"Médecin et inventeur",c3:"Fondateur d’Aorto Medical",
+tlH:"Son parcours",tlNote:"Cliquez sur une étape pour lire le détail. Stars of Science indique qu’il a levé plus de 1,1 million de dollars ; la presse évoque un brevet accepté au Japon et un dispositif de filtration du sang. Je n’ai pas trouvé de confirmation officielle de ces derniers points.",
+tl:[["1991","Naissance à Rabat","Il étudie à l’École américaine de Rabat, puis au Royaume-Uni et aux États-Unis."],
+["2017","Diplôme et idée","Il termine ses études de médecine en Turquie. Vers la fin, il imagine un dispositif contre l’insuffisance cardiaque."],
+["Après le diplôme","Le refus","Il interrompt la médecine environ 18 mois pour développer l’idée, part chercher un investisseur aux États-Unis et ne trouve personne. Un ami lui parle de Stars of Science au Qatar."],
+["Novembre 2019","La première place","Il gagne la saison 11 de Stars of Science à Doha avec un stent modulateur de flux sanguin, premier Marocain à remporter le titre. Prix : environ 300 000 dollars."],
+["2019 ou 2020","Une entreprise à Tanger","Il fonde Aorto Medical grâce à ce prix. Les sources divergent sur l’année : 2019 pour certaines, janvier 2020 selon Stars of Science."],
+["2024","Partenariat avec l’UM6P","L’entreprise signe un protocole d’accord avec l’Université Mohammed VI Polytechnique et UM6P Ventures."]],
+stH:"L’histoire en trois temps",s:[["Le début","Une idée médicale née vers la fin des études, et la conviction qu’un médecin peut devenir inventeur."],["Le tournant","Le refus des investisseurs américains ne l’arrête pas : il le mène à un programme arabe qui soutient les innovateurs."],["L’impact","Une entreprise marocaine à Tanger qui développe des technologies cardiovasculaires peu invasives."]],
+quote:"« Ce n’est que le début. »",quoteSrc:"Tiré de sa déclaration après la victoire, novembre 2019 (traduction)",lesson:"La leçon : le refus n’est pas un échec, et un petit début peut devenir grand.",srcH:"Sources",foot:"Les informations de cette page proviennent des sources ci-dessus et peuvent évoluer."},
+en:{name:"Youssef El Azouzi",intro:"A Moroccan doctor who found no investor in America, then won the title of top Arab innovator and founded a cardiovascular technology company in Tangier.",c1:"Born in Rabat, 1991",c2:"Physician and inventor",c3:"Founder of Aorto Medical",
+tlH:"His journey",tlNote:"Tap a stop to read the details. Stars of Science says he raised over $1.1 million; the press mentions a Japanese patent approval and a blood-filtering device. I found no official confirmation of those last points.",
+tl:[["1991","Born in Rabat","He attended the American School of Rabat, then studied in the UK and the US."],
+["2017","Graduation and an idea","He finished medical school in Turkey. Near graduation, he conceived a device to treat heart failure."],
+["After graduating","The rejection","He paused medical work for about 18 months to develop the idea, then went to the US looking for an investor and found no backer. A friend told him about Stars of Science in Qatar."],
+["November 2019","First place","He won Season 11 of Stars of Science in Doha with a blood-flow modulator stent, the first Moroccan to take the title. The prize was about $300,000."],
+["2019 or 2020","A company in Tangier","He founded Aorto Medical with the prize. Sources differ on the year: 2019 for some, January 2020 according to Stars of Science."],
+["2024","Partnership with UM6P","The company signed a memorandum of understanding with Mohammed VI Polytechnic University and UM6P Ventures."]],
+stH:"The story in three steps",s:[["The start","A medical idea born near graduation, and the belief that a doctor can become an inventor."],["The turn","Rejection by American investors did not stop him. It led him to an Arab program that backs innovators."],["The impact","A Moroccan company in Tangier developing minimally invasive cardiovascular technology."]],
+quote:"“This is just the beginning.”",quoteSrc:"From his statement after winning, November 2019",lesson:"The lesson: rejection is not failure, and a small start can become something big.",srcH:"Sources",foot:"Information on this page comes from the sources above and may change over time."}
+};
+var lang="ar",phase=0,open=-1;
+try{var s=localStorage.getItem("lang");if(T[s])lang=s}catch(e){}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function render(){var t=T[lang];
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=t.name;
+document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.dataset.t]});
+document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
+var ul=document.getElementById("tl");ul.textContent="";
+t.tl.forEach(function(r,i){var li=el("li",i===open?"open":"");var b=el("button");b.setAttribute("aria-expanded",i===open);
+b.appendChild(el("span","y",r[0]));b.appendChild(el("span","t",r[1]));
+b.onclick=function(){open=open===i?-1:i;render()};
+var d=el("div","d");d.appendChild(el("p","",r[2]));li.appendChild(b);li.appendChild(d);ul.appendChild(li)});
+document.querySelectorAll(".tabs button").forEach(function(b,i){b.textContent=t.s[i][0];b.setAttribute("aria-selected",i===phase);b.onclick=function(){phase=i;render()}});
+document.getElementById("panel").textContent=t.s[phase][1]}
+document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){lang=b.dataset.l;try{localStorage.setItem("lang",lang)}catch(e){}render()}});
+var bar=document.getElementById("bar");
+addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(h>0?scrollY/h:0)+")"},{passive:true});
+render();
+</script>
+</body>
+</htm>
